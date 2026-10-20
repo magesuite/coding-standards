@@ -54,6 +54,7 @@
     <rule ref="rulesets/naming.xml">
         <exclude name="LongVariable"/>
         <exclude name="LongClassName"/>
+        <exclude name="LongMethodName"/>
         <exclude name="ShortVariable"/>
     </rule>
 
@@ -65,6 +66,18 @@
     <rule ref="rulesets/naming.xml/LongClassName">
         <properties>
             <property name="maximum" value="60"/>
+        </properties>
+    </rule>
+    <rule name="LongMethodName"
+          class="MageSuite\MessDetector\Naming\LongMethodName"
+          file="MageSuite/MessDetector/Naming/LongMethodName.php"
+          message="Avoid using long method names like {0}::{1}(). The configured maximum method name length is {2}."
+          externalInfoUrl="https://phpmd.org/rules/naming.html#longmethodname">
+        <description>Applies the PHPMD naming LongMethodName rule to all methods and functions except methods of test case classes.</description>
+        <priority>3</priority>
+        <properties>
+            <property name="maximum" value="40"/>
+            <property name="testCaseClasses" value="PHPUnit\Framework\TestCase,Magento\TestFramework\TestCase\AbstractController,Magento\TestFramework\TestCase\AbstractBackendController"/>
         </properties>
     </rule>
 
